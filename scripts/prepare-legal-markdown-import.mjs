@@ -2,7 +2,7 @@
 /**
  * Prepare the existing 268-law JSON library as Markdown files for staged import.
  * Source: public/laws-json/index.json + each indexed JSON file.
- * Output: data/legal-markdown/*.md and data/legal-markdown/manifest.json
+ * Output: data/legal-markdown/*.md, *.json and manifest.json
  * This script does not upload or delete anything.
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -91,8 +91,12 @@ for (const entry of index) {
       category_was_inferred: !entry.category,
     };
     const filename = `${safeName(law.id)}.md`;
-    await writeFile(path.join(OUTPUT, filename), toMarkdown(law, articles), 'utf8');
-    manifest.push({ ...law, markdown_file: filename });
+    const jsonFilename = `${safeName(law.id)}.json`;
+    const markdown = toMarkdown(law, articles);
+    const importPayload = { law, markdown, articles };
+    await writeFile(path.join(OUTPUT, filename), markdown, 'utf8');
+    await writeFile(path.join(OUTPUT, jsonFilename), JSON.stringify(importPayload, null, 2), 'utf8');
+    manifest.push({ ...law, markdown_file: filename, import_file: jsonFilename });
     if (law.expected_count && law.expected_count !== law.actual_count) {
       failures.push({ id: law.id, issue: 'count_mismatch', expected: law.expected_count, actual: law.actual_count });
     }
@@ -117,5 +121,6 @@ console.log(JSON.stringify({
   total_articles: report.total_articles,
   failures: failures.length,
   output: path.relative(ROOT, OUTPUT),
+  import_payloads: manifest.length,
 }, null, 2));
 if (failures.length) process.exitCode = 1;
