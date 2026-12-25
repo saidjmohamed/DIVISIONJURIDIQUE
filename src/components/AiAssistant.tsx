@@ -450,6 +450,11 @@ export default function AiAssistant() {
           </span>
         </div>
 
+        {/* Confidentiality warning (P0) */}
+        <div role="alert" className="px-3 py-2 border-b border-amber-200 bg-amber-50 text-amber-900 text-[11px] leading-relaxed flex-shrink-0">
+          ⚠️ <b>تحذير سرية:</b> لا تُدخل وقائع موكلين ولا أسماء ولا بيانات خاصة. الأسئلة تُرسل إلى مزودي ذكاء اصطناعي خارجيين. الجواب للاسترشاد فقط، ويجب التحقق منه في النص الرسمي قبل أي استعمال.
+        </div>
+
         {/* Chat Messages */}
         <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-3 sm:p-4"
              style={{ background: "#ffffff" }}>

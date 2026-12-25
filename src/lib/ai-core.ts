@@ -3,11 +3,9 @@
  *
  * 🥇 Tier 0:  Google Gemini 2.5 Flash  (المزود الأساسي — 4 مفاتيح بالتناوب)
  * 🥈 Tier 1:  Google Gemini 2.0 Flash  (4 مفاتيح بالتناوب — مجاني)
- * 🥉 Tier 2:  NVIDIA NIM — 4 نماذج بالتتابع (fallback اختياري)
- *   ├─ meta/llama-4-maverick-17b-128e-instruct
- *   ├─ mistralai/mixtral-8x22b-instruct-v0.1
- *   ├─ meta/llama-3.3-70b-instruct
- *   └─ meta/llama-3.1-405b-instruct
+ * 🥉 Tier 2:  NVIDIA NIM — معطّل في P0 (2026-12-25): النماذج المذكورة
+ *   سابقًا ردّت HTTP 410 Gone عند الاختبار، فأُخرجت من سلسلة الاحتياط
+ *   حتى يُتحقق فعليًا من نماذج بديلة حية.
  * 🏅 Tier 3:  OpenRouter → 3 نماذج مجانية بالتتابع (fallback اختياري)
  * 🛡️ Tier 4:  Groq → llama-3.3-70b-versatile (خط الدفاع الأخير)
  *
@@ -140,12 +138,12 @@ export const GROQ_MODEL: AIModel = {
 
 export const ALL_MODELS: AIModel[] = [
   GEMINI_25_MODEL, FALLBACK_MODEL,
-  NVIDIA_MODEL_1, NVIDIA_MODEL_2, NVIDIA_MODEL_3, NVIDIA_MODEL_4,
   PRIMARY_MODEL, GROQ_MODEL,
 ];
 
 // ── قائمة نماذج NVIDIA للـ Tier 2 (fallback) ──
-const NVIDIA_MODELS: AIModel[] = [NVIDIA_MODEL_1, NVIDIA_MODEL_2, NVIDIA_MODEL_3, NVIDIA_MODEL_4];
+// P0: معطّلة — النماذج الأربعة منتهية (410). لا تُعاد إلا بعد اختبار حي ناجح.
+const NVIDIA_MODELS: AIModel[] = [];
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ⚙️ Timeout

@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 
 // المفتاح publishable مخصص للاستخدام العام، مع حماية البيانات عبر RLS في Supabase.
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://kgsmunxqctpptxljizmy.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_-dakDRrLhmOuu3b1TkTBfg_b5-1bLEr';
+const SUPABASE_URL = process.env.SUPABASE_URL || '';
+const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || '';
 
 export const dynamic = 'force-dynamic';
 
