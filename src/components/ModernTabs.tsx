@@ -19,6 +19,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 export interface TabItem {
   id: string
   label: string
+  shortLabel?: string
   icon: React.ReactNode
   description?: string
 }
@@ -230,6 +231,7 @@ const ModernTabs: React.FC<ModernTabsProps> = ({
                 >
                   {tab.label}
                 </span>
+                <span className="tab-short-label">{tab.shortLabel || tab.label}</span>
 
                 {/* Underline indicator for minimal variant */}
                 {variant === 'minimal' && isActive && (

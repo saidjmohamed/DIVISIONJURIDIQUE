@@ -1,6 +1,6 @@
 // الشامل - Service Worker للتحديثات التلقائية
 // مهم: لا نخزّن ملفات Next.js الثابتة لتجنب خطأ Failed to load chunk بعد النشر.
-const CACHE_VERSION = 'algerian-judicial-v2.2.0';
+const CACHE_VERSION = 'algerian-judicial-v2.3.0';
 const CACHE_NAME = CACHE_VERSION;
 const OFFLINE_URL = '/offline.html';
 

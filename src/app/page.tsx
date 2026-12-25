@@ -30,14 +30,14 @@ export default function HomePage() {
   const handleStart = () => { setShowWelcome(false); sessionStorage.setItem('hasVisited', 'true'); };
 
   const tabs = useMemo(() => [
-    { id: 'judicial-info', label: 'دليل الهيئات والمندوبيات', icon: '📞', description: 'الدليل الرئيسي لأرقام مندوبيات المحامين ومعلومات الهيئات القضائية، بمساهمة الزملاء وتحديثاتهم.' },
-    { id: 'judicial', label: 'التقسيم القضائي للبلديات', icon: '🏛️', description: 'حدد الاختصاص الإقليمي للمحاكم والمجالس لكل بلدية في الوطن.' },
-    { id: 'search', label: 'القوانين', icon: '📜', description: 'تصفح وابحث في القوانين الجزائرية المحدثة.' },
-    { id: 'platform-updates', label: 'آخر تحديثات المنصة', icon: '🆕', description: 'تابع آخر الإضافات والتحسينات التي تمت على منصة الشامل القانوني.' },
-    { id: 'e-litigation', label: 'التقاضي الإلكتروني', icon: '💻', description: 'منصات التقاضي الإلكتروني وأدوات تجهيز الملفات.' },
-    { id: 'lawyer-tools', label: 'أدوات المحامي', icon: '💼', description: 'أدوات مهنية متخصصة للعمل القانوني.' },
+    { id: 'judicial-info', label: 'دليل الهيئات والمندوبيات', shortLabel: 'الدليل', icon: '📞', description: 'الدليل الرئيسي لأرقام مندوبيات المحامين ومعلومات الهيئات القضائية، بمساهمة الزملاء وتحديثاتهم.' },
+    { id: 'judicial', label: 'التقسيم القضائي للبلديات', shortLabel: 'الاختصاص', icon: '🏛️', description: 'حدد الاختصاص الإقليمي للمحاكم والمجالس لكل بلدية في الوطن.' },
+    { id: 'search', label: 'القوانين', shortLabel: 'القوانين', icon: '📜', description: 'تصفح وابحث في القوانين الجزائرية المحدثة.' },
+    { id: 'platform-updates', label: 'آخر تحديثات المنصة', shortLabel: 'التحديثات', icon: '🆕', description: 'تابع آخر الإضافات والتحسينات التي تمت على منصة الشامل القانوني.' },
+    { id: 'e-litigation', label: 'التقاضي الإلكتروني', shortLabel: 'التقاضي', icon: '💻', description: 'منصات التقاضي الإلكتروني وأدوات تجهيز الملفات.' },
+    { id: 'lawyer-tools', label: 'أدوات المحامي', shortLabel: 'الأدوات', icon: '💼', description: 'أدوات مهنية متخصصة للعمل القانوني.' },
   ], []);
-  const modernTabsData = useMemo(() => tabs.map(tab => ({ id: tab.id, label: tab.label, icon: tab.icon })), [tabs]);
+  const modernTabsData = useMemo(() => tabs.map(tab => ({ id: tab.id, label: tab.label, shortLabel: tab.shortLabel, icon: tab.icon })), [tabs]);
 
   if (!mounted) return null;
   if (showWelcome) return <WelcomeScreen onStart={handleStart} />;
@@ -46,8 +46,8 @@ export default function HomePage() {
   return (
     <div className="app-shell min-h-screen flex flex-col overflow-x-hidden" dir="rtl">
       <nav className="app-topbar sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4"><div className="flex justify-between h-16 items-center">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => setShowWelcome(true)}><div className="w-9 h-9 bg-[#1a3a5c] dark:bg-[#f0c040] rounded-xl flex items-center justify-center shadow-lg"><span className="text-white dark:text-[#1a3a5c] text-lg font-bold">⚖️</span></div><div className="flex flex-col"><h1 className="text-base sm:text-xl font-black text-[#1a3a5c] dark:text-[#f0c040] leading-none">الشامل القانوني</h1><p className="text-[8px] sm:text-[10px] text-gray-500 dark:text-gray-400 font-medium mt-1">منصة قانونية جزائرية مستقلة</p></div></div>
+        <div className="max-w-7xl mx-auto px-4"><div className="flex justify-between h-20 items-center">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => setShowWelcome(true)}><div className="w-12 h-12 bg-[#c19a3d] dark:bg-[#f0c040] rounded-xl flex items-center justify-center shadow-lg"><span className="text-[#0a1f3a] text-2xl font-bold">⚖️</span></div><div className="flex flex-col"><h1 className="text-xl sm:text-3xl font-black text-[#1a3a5c] dark:text-[#f0c040] leading-none">الشامل القانوني</h1><p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 font-medium mt-1">منصة قانونية جزائرية مستقلة</p></div></div>
           <div className="flex items-center gap-2"><VisitorCounter /><button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">{theme === 'dark' ? '☀️' : '🌙'}</button></div>
         </div></div>
       </nav>
@@ -61,8 +61,32 @@ export default function HomePage() {
           </div>
         </div>
       )}
-      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 flex-grow w-full pt-6">
-        <div className="tabs-wrap sticky top-[64px] z-40 mb-6"><ModernTabs tabs={modernTabsData} activeTab={activeTab} onTabChange={(tabId) => setActiveTab(tabId as typeof activeTab)} variant="default" /></div>
+      <section className="hero-band">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-center">
+          <p className="hero-kicker">⚖️ الشامل القانوني</p>
+          <h2 className="hero-title">المنصة القانونية الشاملة للتشريعات والأحكام</h2>
+          <p className="hero-sub">القوانين الجزائرية، الاختصاص الإقليمي، دليل الهيئات وأدوات المحامي — في مكان واحد</p>
+          <button type="button" className="hero-search" onClick={() => { setActiveTab('search'); document.getElementById('app-content')?.scrollIntoView({ behavior: 'smooth' }); }}>
+            <span>ابحث في القوانين والمواد…</span><span className="hero-search-btn">بحث قانوني 🔍</span>
+          </button>
+          <div className="hero-tools">
+            {[
+              { id: 'search', icon: '📜', title: 'المكتبة القانونية', desc: 'تصفح وابحث في القوانين والمواد' },
+              { id: 'judicial', icon: '🏛️', title: 'الاختصاص الإقليمي', desc: 'المحكمة المختصة لكل بلدية' },
+              { id: 'judicial-info', icon: '📞', title: 'دليل الهيئات', desc: 'أرقام المندوبيات والهيئات القضائية' },
+              { id: 'lawyer-tools', icon: '💼', title: 'أدوات المحامي', desc: 'حاسبات وأدوات مهنية متخصصة' },
+            ].map(card => (
+              <button key={card.id} type="button" className={`hero-tool${activeTab === card.id ? ' active' : ''}`} onClick={() => { setActiveTab(card.id as typeof activeTab); document.getElementById('app-content')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                <span className="hero-tool-icon">{card.icon}</span>
+                <span className="hero-tool-title">{card.title}</span>
+                <span className="hero-tool-desc">{card.desc}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <main id="app-content" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 flex-grow w-full pt-6">
+        <div className="tabs-wrap sticky top-[80px] z-40 mb-6"><ModernTabs tabs={modernTabsData} activeTab={activeTab} onTabChange={(tabId) => setActiveTab(tabId as typeof activeTab)} variant="pill" /></div>
         <div className="content-card p-3 sm:p-10 min-h-[400px]">
           <TabDescription icon={activeTabData?.icon || '📋'} title={activeTabData?.label || 'محتوى'} description={activeTabData?.description || ''} />
           <TabContent activeTab={activeTab}>

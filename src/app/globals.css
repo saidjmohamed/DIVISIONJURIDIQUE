@@ -1740,3 +1740,64 @@ img, video { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ========================================
+   هوية Gemini — جولة ثانية مرئية 2026-12-26
+   بطل كحلي وبطاقات أدوات وحبوب واضحة
+   ======================================== */
+:root { --bg-page: #f3ead2; --border-warm: #d9c48a; }
+.app-topbar { border-bottom: 4px solid var(--gold); }
+.app-topbar h1 { color: #fff !important; letter-spacing: 0; }
+.app-topbar p { color: var(--gold-light) !important; font-weight: 700; }
+
+.hero-band {
+  background: var(--navy-dark);
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 14px 34px rgba(10,31,58,.28);
+}
+.hero-kicker { color: var(--gold-light); font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
+.hero-title { color: #fff; font-size: clamp(1.55rem, 4.2vw, 2.7rem); font-weight: 900; line-height: 1.35; margin: 0; }
+.hero-sub { color: rgba(255,255,255,.82); font-size: clamp(.95rem, 2vw, 1.12rem); margin: 10px auto 0; max-width: 760px; }
+.hero-search {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: min(720px, 100%); margin: 22px auto 0; padding: 8px 18px 8px 8px;
+  background: #fffdf6; border: 2px solid var(--gold); border-radius: 999px;
+  color: #7a6a45; font-size: 1.02rem; cursor: pointer; text-align: right;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.hero-search-btn { background: var(--gold); color: #0a1f3a; font-weight: 900; border-radius: 999px; padding: 9px 20px; white-space: nowrap; }
+.hero-tools { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 26px; }
+.hero-tool {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  background: #fffdf6; border: 2px solid var(--border-warm); border-radius: 18px;
+  padding: 18px 12px; cursor: pointer; color: var(--text-primary);
+  box-shadow: 0 8px 22px rgba(0,0,0,.20);
+}
+.hero-tool.active { border-color: var(--gold); background: #fbf0d2; box-shadow: 0 0 0 3px rgba(193,154,61,.45), 0 8px 22px rgba(0,0,0,.20); }
+.hero-tool-icon { font-size: 1.9rem; line-height: 1.2; }
+.hero-tool-title { font-weight: 900; font-size: 1.08rem; color: var(--navy-dark); }
+.hero-tool-desc { font-size: .88rem; color: var(--text-secondary); line-height: 1.55; }
+
+/* تبويبات حبوب واضحة */
+.tabs-wrap > div > div { border: 2px solid var(--border-warm) !important; border-radius: 999px !important; padding: 6px !important; }
+.tabs-wrap button { border-radius: 999px !important; font-size: 1rem; padding: 10px 16px !important; }
+.tabs-wrap button.bg-\[\#1a3a5c\] { background: var(--navy-dark) !important; color: var(--gold-light) !important; box-shadow: 0 4px 14px rgba(10,31,58,.35); }
+.tab-short-label { display: none; }
+
+.content-card { border: 2px solid var(--border-warm); box-shadow: 0 14px 38px rgba(18,50,90,.16); }
+
+@media (max-width: 900px) { .hero-tools { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .hero-tools { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .hero-tool { padding: 13px 8px; }
+  .hero-tool-title { font-size: .98rem; }
+  .hero-tool-desc { font-size: .8rem; }
+  .tabs-wrap { background: var(--navy-dark); border-top: 3px solid var(--gold); }
+  .dark .tabs-wrap { background: var(--navy-dark); }
+  .tabs-wrap > div > div { background: transparent !important; border: none !important; border-radius: 0 !important; padding: 0 !important; }
+  .tabs-wrap button { color: rgba(255,255,255,.85) !important; padding: 6px 1px !important; border-radius: 12px !important; }
+  .tabs-wrap button.bg-\[\#1a3a5c\] { background: var(--gold) !important; color: #0a1f3a !important; }
+  .tabs-wrap button span:last-child { max-width: none; overflow: visible; text-overflow: clip; white-space: normal; }
+  .tab-short-label { display: block !important; font-size: 11px; font-weight: 800; line-height: 1.3; }
+}
+@media (max-width: 640px) { .app-topbar p { white-space: nowrap; font-size: .68rem !important; } .app-topbar h1 { white-space: nowrap; } }
