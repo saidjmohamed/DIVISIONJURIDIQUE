@@ -44,8 +44,8 @@ export default function HomePage() {
   const activeTabData = tabs.find(t => t.id === activeTab);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#0f172a] transition-colors duration-300 flex flex-col overflow-x-hidden" dir="rtl">
-      <nav className="sticky top-0 z-50 bg-white/95 dark:bg-[#1e293b]/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm">
+    <div className="app-shell min-h-screen flex flex-col overflow-x-hidden" dir="rtl">
+      <nav className="app-topbar sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4"><div className="flex justify-between h-16 items-center">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => setShowWelcome(true)}><div className="w-9 h-9 bg-[#1a3a5c] dark:bg-[#f0c040] rounded-xl flex items-center justify-center shadow-lg"><span className="text-white dark:text-[#1a3a5c] text-lg font-bold">⚖️</span></div><div className="flex flex-col"><h1 className="text-base sm:text-xl font-black text-[#1a3a5c] dark:text-[#f0c040] leading-none">الشامل القانوني</h1><p className="text-[8px] sm:text-[10px] text-gray-500 dark:text-gray-400 font-medium mt-1">منصة قانونية جزائرية مستقلة</p></div></div>
           <div className="flex items-center gap-2"><VisitorCounter /><button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">{theme === 'dark' ? '☀️' : '🌙'}</button></div>
@@ -62,8 +62,8 @@ export default function HomePage() {
         </div>
       )}
       <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 flex-grow w-full pt-6">
-        <div className="sticky top-[64px] z-40 mb-6"><ModernTabs tabs={modernTabsData} activeTab={activeTab} onTabChange={(tabId) => setActiveTab(tabId as typeof activeTab)} variant="default" /></div>
-        <div className="bg-white dark:bg-[#1e293b] rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100 dark:border-gray-800 p-3 sm:p-10 min-h-[400px]">
+        <div className="tabs-wrap sticky top-[64px] z-40 mb-6"><ModernTabs tabs={modernTabsData} activeTab={activeTab} onTabChange={(tabId) => setActiveTab(tabId as typeof activeTab)} variant="default" /></div>
+        <div className="content-card p-3 sm:p-10 min-h-[400px]">
           <TabDescription icon={activeTabData?.icon || '📋'} title={activeTabData?.label || 'محتوى'} description={activeTabData?.description || ''} />
           <TabContent activeTab={activeTab}>
             {activeTab === 'search' && <GlobalLawSearch />}
@@ -76,7 +76,7 @@ export default function HomePage() {
         </div>
       </main>
       <AiAssistant /><ShareBubble /><DeveloperInfo />
-      <footer className="bg-white dark:bg-[#0f172a] border-t border-gray-200 dark:border-gray-800 py-6 mt-auto"><div className="max-w-7xl mx-auto px-4 text-center"><p className="text-gray-500 dark:text-gray-400 text-[10px] sm:text-sm">جميع الحقوق محفوظة © {new Date().getFullYear()} - الأستاذ سايج محمد</p><p className="text-amber-600 dark:text-amber-500 text-[8px] sm:text-xs mt-1 font-bold">صدقة جارية لروح الوالد سايج عبد النور رحمه الله</p><p className="mx-auto mt-3 max-w-4xl text-[10px] sm:text-xs leading-5 text-gray-500 dark:text-gray-400">«الشامل» أداة مساعدة؛ يرجى التحقق من المعلومات من مصادرها الرسمية قبل الاعتماد عليها.</p></div></footer>
+      <footer className="app-footer py-6 mt-auto"><div className="max-w-7xl mx-auto px-4 text-center"><p className="text-gray-500 dark:text-gray-400 text-[10px] sm:text-sm">جميع الحقوق محفوظة © {new Date().getFullYear()} - الأستاذ سايج محمد</p><p className="text-amber-600 dark:text-amber-500 text-[8px] sm:text-xs mt-1 font-bold">صدقة جارية لروح الوالد سايج عبد النور رحمه الله</p><p className="mx-auto mt-3 max-w-4xl text-[10px] sm:text-xs leading-5 text-gray-500 dark:text-gray-400">«الشامل» أداة مساعدة؛ يرجى التحقق من المعلومات من مصادرها الرسمية قبل الاعتماد عليها.</p></div></footer>
       <style jsx global>{`.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}input,button{touch-action:manipulation}[dir="rtl"] .border-blue-100.bg-blue-50.p-5>div:first-child>div:first-child>p.mt-2.text-sm.leading-7{font-size:0;line-height:1.9rem}[dir="rtl"] .border-blue-100.bg-blue-50.p-5>div:first-child>div:first-child>p.mt-2.text-sm.leading-7::after{content:"🤝 هذا العمل مبادرة جماعية من الزملاء المحامين، هدفها تسهيل الوصول إلى أرقام مندوبيات المحامين ومعلومات الهيئات القضائية عبر مختلف أنحاء الوطن. 🎯 هدفنا الأساسي هو الحفاظ على أرقام مندوبيات المحامين مُحدّثة ودقيقة، حتى يستفيد منها جميع الزملاء عند الحاجة. 📱 إذا كان لديك رقم غير موجود، أو لاحظت رقمًا خاطئًا أو تغيّر رقمًا سابقًا، يمكنك التواصل معنا للمساهمة في تحديث الدليل وإثرائه. ساهم بمعلومة صحيحة، ليستفيد منها الجميع. 🤝";font-size:14px;line-height:1.9rem;display:block;color:inherit}`}</style>
     </div>
   );

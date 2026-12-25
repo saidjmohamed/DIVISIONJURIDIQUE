@@ -1632,3 +1632,111 @@ nav.fixed.bottom-0 {
 .btn-check-update:hover {
   background: #2d5986;
 }
+
+/* ========================================
+   هوية Gemini 2026-12-25 — كحلي عميق وذهبي
+   بطاقات دافئة، متجاوب، بلا حركات مزعجة
+   ======================================== */
+:root {
+  --navy: #12325a;
+  --navy-dark: #0a1f3a;
+  --navy-light: #1e4976;
+  --gold: #c19a3d;
+  --gold-light: #e3c26a;
+  --bg-page: #f6f0e2;
+  --bg-card: #fffdf6;
+  --bg-subtle: #fbf6ea;
+  --text-primary: #16283f;
+  --text-secondary: #54657c;
+  --border-warm: #e7dcc0;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+body { background: var(--bg-page); color: var(--text-primary); line-height: 1.7; }
+.app-shell { background: var(--bg-page); }
+.dark .app-shell, .dark body { background: #0b1c33; }
+
+/* الشريط العلوي: كحلي صلب وخط ذهبي */
+.app-topbar {
+  background: var(--navy-dark);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 2px 14px rgba(10,31,58,.25);
+}
+.app-topbar h1 { color: var(--gold-light) !important; font-size: 1.25rem; }
+.app-topbar p { color: rgba(255,255,255,.75) !important; font-size: .72rem !important; }
+.app-topbar button { background: rgba(255,255,255,.12) !important; color: #fff !important; }
+
+/* بطاقة المحتوى الدافئة */
+.content-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 24px;
+  box-shadow: 0 10px 34px rgba(18,50,90,.10);
+  min-width: 0;
+}
+.dark .content-card { background: #12283f; border-color: #27405e; }
+.app-footer { background: var(--navy-dark); border-top: 3px solid var(--gold); }
+.app-footer p { color: rgba(255,255,255,.78) !important; }
+
+/* التبويبات */
+.tabs-wrap > div > div {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-warm) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 22px rgba(18,50,90,.10) !important;
+}
+.dark .tabs-wrap > div > div { background: #12283f !important; border-color: #27405e !important; }
+.tabs-wrap button { font-size: .95rem; }
+.tabs-wrap button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* بطاقات وأدوات دافئة */
+.tool-card, .ref-links, .result-card-enhanced {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(18,50,90,.07);
+}
+.tool-icon, .result-card-icon { background: #f3ead2; }
+.app-container { max-width: min(1200px, 100%); }
+.bottom-nav-enhanced { max-width: min(720px, 100%); background: var(--bg-card); border-top: 2px solid var(--gold); }
+.nav-item-enhanced.active { background: var(--navy); box-shadow: none; transform: none; }
+.nav-item-enhanced, .btn-install, .btn-enter { transition: none; }
+.btn-install:hover { transform: none; }
+.btn-enter, .feature-item { backdrop-filter: none; background: rgba(255,255,255,.16); }
+.splash-logo { animation: none; }
+.splash-screen { background: var(--navy-dark); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+img, video { max-width: 100%; height: auto; }
+
+/* لوحي */
+@media (max-width: 1024px) {
+  .content-card { border-radius: 20px; }
+  .app-topbar h1 { font-size: 1.1rem; }
+}
+
+/* هاتف: تنقل سفلي صلب، بطاقات متكدسة، بلا فيض */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .tabs-wrap {
+    position: fixed; bottom: 0; right: 0; left: 0; top: auto;
+    z-index: 60; margin: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-card);
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 -6px 22px rgba(18,50,90,.16);
+  }
+  .dark .tabs-wrap { background: #12283f; }
+  .tabs-wrap > div > div { border: none !important; box-shadow: none !important; border-radius: 14px !important; }
+  .tabs-wrap button { flex: 1 1 0; min-width: 0; padding: 6px 2px !important; white-space: normal; }
+  .tabs-wrap button span:last-child {
+    display: block !important; font-size: 9px; line-height: 1.25;
+    max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .content-card { border-radius: 16px; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  .splash-features { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
