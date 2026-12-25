@@ -30,6 +30,26 @@ const SUGGESTED_QUESTIONS = [
   "ما هو الاختصاص الإقليمي في دعاوى العقارات؟",
 ];
 
+
+const TOUR_STEPS = [
+  { title: "مرحباً بك في الشامل القانوني", tab: "judicial-info", body: "جولة قصيرة تعرّفك على أدوات المنصة. المحتوى استرشادي وليس استشارة قانونية، وتحقق دائماً من المصدر الرسمي." },
+  { title: "المكتبة القانونية", tab: "search", body: "هنا تتصفح القوانين الجزائرية وتبحث في النصوص والمواد. جرّب كلمة مفتاحية أو رقم مادة للوصول السريع." },
+  { title: "الاختصاص الإقليمي", tab: "judicial", body: "حدّد الولاية والبلدية لتعرف المحكمة أو المجلس المختص إقليمياً قبل إيداع أي ملف." },
+  { title: "دليل الهيئات والمندوبيات", tab: "judicial-info", body: "أرقام مندوبيات المحامين ومعلومات الهيئات القضائية بمساهمة الزملاء. تحقق من الرقم قبل الاعتماد عليه لأنه قد يتغير." },
+  { title: "الحاسبات وأدوات المحامي", tab: "lawyer-tools", body: "حاسبات الآجال والتعويض وأدوات مهنية تساعدك في التقدير السريع، ونتائجها إرشادية تراجعها بنفسك قبل الاستعمال." },
+  { title: "المساعد الذكي", tab: "lawyer-tools", body: "اسألني عن موضوع قانوني عام أو عن استعمال التطبيق. لا تُدخل معطيات سرية أو وقائع موكلين، وتحقق من الجواب في النص الرسمي." },
+];
+
+const APP_EXPLANATION = `**الشامل القانوني** منصة جزائرية مستقلة تجمع في مكان واحد:
+
+- 📜 **المكتبة القانونية:** تصفح القوانين والبحث في المواد.
+- 🏛️ **الاختصاص الإقليمي:** تحديد المحكمة المختصة حسب البلدية.
+- 📞 **دليل الهيئات والمندوبيات:** أرقام ومعلومات بمساهمة الزملاء، مع التحقق قبل الاعتماد.
+- 💼 **أدوات المحامي:** حاسبات ونتائج إرشادية.
+- 🤖 **المساعد الذكي:** شرح عام واسترشاد، بلا معطيات سرية.
+
+اضغط «جولة تعريفية في التطبيق» وسآخذك خطوة خطوة بين الأقسام. المحتوى استرشادي وليس استشارة قانونية.`;
+
 const TIER_COLORS: Record<number, { bg: string; text: string; border: string }> = {
   1: { bg: "#ecfdf5", text: "#065f46", border: "#a7f3d0" },
   2: { bg: "#eff6ff", text: "#1e40af", border: "#93c5fd" },
@@ -53,6 +73,25 @@ export default function AiAssistant() {
   const [isExpanded, setIsExpanded]         = useState(false);
   const [statusMessage, setStatusMessage]   = useState("");
   const [elapsed, setElapsed]               = useState(0);
+  const [tourStep, setTourStep]             = useState<number | null>(null);
+
+  const goTourStep = useCallback((step: number) => {
+    const clamped = Math.max(0, Math.min(TOUR_STEPS.length - 1, step));
+    setTourStep(clamped);
+    window.dispatchEvent(new CustomEvent("shamil-tour-tab", { detail: TOUR_STEPS[clamped].tab }));
+  }, []);
+
+  const startTour = useCallback(() => {
+    setIsExpanded(false);
+    goTourStep(0);
+  }, [goTourStep]);
+
+  const explainApp = useCallback(() => {
+    setMessages(prev => [...prev,
+      { role: "user", content: "اشرح لي التطبيق", timestamp: new Date() },
+      { role: "assistant", content: APP_EXPLANATION, timestamp: new Date() },
+    ]);
+  }, []);
   const messagesEndRef                     = useRef<HTMLDivElement>(null);
   const inputRef                           = useRef<HTMLTextAreaElement>(null);
   const chatContainerRef                   = useRef<HTMLDivElement>(null);
@@ -390,19 +429,58 @@ export default function AiAssistant() {
   const lastAssistantMsg = [...messages].reverse().find(m => m.role === "assistant" && !m.error);
   const currentTier = lastAssistantMsg?.tier || 0;
 
+  // Guided tour card (assistant minimized so visitor sees each tab)
+  if (tourStep !== null) {
+    const step = TOUR_STEPS[tourStep];
+    const isLast = tourStep === TOUR_STEPS.length - 1;
+    return (
+      <div dir="rtl" role="dialog" aria-label="جولة تعريفية في التطبيق"
+           className="tour-card fixed left-3 right-3 sm:left-auto sm:right-6 sm:w-[380px] z-[80] rounded-2xl shadow-2xl p-4"
+           style={{ background: "#fffdf6", border: "2px solid #c19a3d", color: "#0a1f3a" }}>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] font-black" style={{ color: "#c19a3d" }}>جولة تعريفية • الخطوة {tourStep + 1} من {TOUR_STEPS.length}</p>
+          <button onClick={() => setTourStep(null)} aria-label="إنهاء الجولة" className="w-7 h-7 rounded-full bg-gray-100 text-gray-600">✕</button>
+        </div>
+        <div className="h-1.5 rounded-full bg-amber-100 mt-2 overflow-hidden">
+          <div className="h-full rounded-full" style={{ width: `${((tourStep + 1) / TOUR_STEPS.length) * 100}%`, background: "#c19a3d" }} />
+        </div>
+        <h2 className="text-base font-black mt-3">{step.title}</h2>
+        <p className="text-[13px] leading-6 mt-1 text-gray-700">{step.body}</p>
+        <div className="flex items-center justify-between gap-2 mt-4">
+          <button onClick={() => goTourStep(tourStep - 1)} disabled={tourStep === 0}
+                  className="px-4 py-2 rounded-xl text-xs font-black bg-gray-100 text-gray-700 disabled:opacity-40">السابق</button>
+          <div className="flex gap-1" aria-hidden="true">
+            {TOUR_STEPS.map((_, i) => (
+              <span key={i} className="w-2 h-2 rounded-full" style={{ background: i === tourStep ? "#c19a3d" : "#e5d9b8" }} />
+            ))}
+          </div>
+          {isLast ? (
+            <button onClick={() => { setTourStep(null); setIsExpanded(true); }}
+                    className="px-4 py-2 rounded-xl text-xs font-black text-white" style={{ background: "#0a1f3a" }}>إنهاء الجولة</button>
+          ) : (
+            <button onClick={() => goTourStep(tourStep + 1)}
+                    className="px-4 py-2 rounded-xl text-xs font-black text-white" style={{ background: "#0a1f3a" }}>التالي</button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   // Floating button when collapsed
   if (!isExpanded) {
     return (
       <button
         onClick={() => setIsExpanded(true)}
-        className="fixed bottom-6 left-6 w-14 h-14 rounded-full shadow-xl z-50 flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+        className="fab-assistant fixed bottom-6 left-6 h-14 px-4 rounded-full shadow-xl z-[70] flex items-center justify-center gap-2"
         style={{
-          background: "linear-gradient(135deg, #0f2540 0%, #1a3a5c 50%, #2d5a8a 100%)",
-          boxShadow: "0 8px 32px rgba(26,58,92,0.4)",
+          background: "#0a1f3a",
+          border: "2px solid #c19a3d",
+          boxShadow: "0 8px 32px rgba(10,31,58,0.4)",
         }}
-        aria-label="فتح المساعد الذكي"
+        aria-label="فتح المساعد القانوني"
       >
-        <span className="text-2xl">⚖️🤖</span>
+        <span className="text-2xl" aria-hidden="true">⚖️🤖</span>
+        <span className="text-xs font-black text-white whitespace-nowrap">المساعد</span>
         {currentTier > 0 && (
           <span
             className="absolute -top-1 -right-1 w-4 h-4 rounded-full text-[8px] font-bold flex items-center justify-center"
@@ -417,8 +495,8 @@ export default function AiAssistant() {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4"
-         style={{ background: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)" }}>
-      <div className="w-full max-w-2xl h-[90vh] sm:h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in"
+         style={{ background: "rgba(0,0,0,0.5)" }}>
+      <div className="w-full max-w-2xl h-[90vh] sm:h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden"
            style={{ background: "#ffffff" }}>
 
         {/* Header */}
@@ -465,7 +543,18 @@ export default function AiAssistant() {
               <h2 className="text-base font-bold mb-1" style={{ color: "#1a3a5c" }}>
                 مرحباً بك في المساعد القانوني
               </h2>
-              <p className="text-gray-400 text-xs mb-4">مدعوم بـ GPT-OSS 120B عبر OpenRouter</p>
+              <p className="text-gray-500 text-[12px] leading-6 mb-3 max-w-md mx-auto">
+                الشامل القانوني منصة جزائرية تجمع القوانين والاختصاص الإقليمي ودليل الهيئات وأدوات المحامي.
+                أستطيع شرح التطبيق لك أو أخذك في جولة قصيرة بين أقسامه.
+              </p>
+              <div className="flex flex-wrap justify-center gap-2 mb-4">
+                <button onClick={startTour} className="px-4 py-2.5 rounded-xl text-xs font-black text-white" style={{ background: "#0a1f3a", border: "2px solid #c19a3d" }}>
+                  🧭 جولة تعريفية في التطبيق
+                </button>
+                <button onClick={explainApp} className="px-4 py-2.5 rounded-xl text-xs font-black" style={{ background: "#fff8e6", border: "2px solid #c19a3d", color: "#0a1f3a" }}>
+                  📖 اشرح لي التطبيق
+                </button>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-right">
                 {SUGGESTED_QUESTIONS.map((q, i) => (
                   <button key={i} onClick={() => sendMessage(q)}
@@ -613,6 +702,10 @@ export default function AiAssistant() {
 
         {/* Input Area */}
         <div className="p-2.5 sm:p-3 border-t border-gray-100 flex-shrink-0" style={{ background: "#fafafa" }}>
+          <div className="flex flex-wrap gap-2 mb-2">
+            <button onClick={startTour} className="px-3 py-1.5 rounded-full text-[11px] font-black text-white" style={{ background: "#0a1f3a", border: "1px solid #c19a3d" }}>🧭 جولة تعريفية في التطبيق</button>
+            <button onClick={explainApp} className="px-3 py-1.5 rounded-full text-[11px] font-black" style={{ background: "#fff8e6", border: "1px solid #c19a3d", color: "#0a1f3a" }}>📖 اشرح لي التطبيق</button>
+          </div>
           <div className="flex gap-2 items-end">
             <textarea
               ref={inputRef}

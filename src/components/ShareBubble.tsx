@@ -60,7 +60,7 @@ export default function ShareBubble() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-28 right-6 z-50 animate-in fade-in zoom-in duration-500 max-w-[280px]">
+    <div className="share-bubble fixed bottom-28 right-6 z-[65] max-w-[280px]">
       <div className="bg-white dark:bg-[#1e293b] p-4 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-800 relative group">
         <button 
           onClick={handleClose}
@@ -69,7 +69,7 @@ export default function ShareBubble() {
           ✕
         </button>
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-2xl animate-bounce">
+          <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-2xl">
             📢
           </div>
           <div>

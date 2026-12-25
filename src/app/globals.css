@@ -1801,3 +1801,25 @@ img, video { max-width: 100%; height: auto; }
   .tab-short-label { display: block !important; font-size: 11px; font-weight: 800; line-height: 1.3; }
 }
 @media (max-width: 640px) { .app-topbar p { white-space: nowrap; font-size: .68rem !important; } .app-topbar h1 { white-space: nowrap; } }
+
+/* Floating actions above mobile bottom nav (tour fix) */
+.tour-card { bottom: 24px; }
+@media (max-width: 767px) {
+  .fab-assistant, .fab-developer {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 70 !important;
+    max-width: 44vw;
+  }
+  .fab-assistant { left: 12px !important; }
+  .fab-developer { right: 12px !important; }
+  .share-bubble {
+    bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    z-index: 65 !important;
+    max-width: min(280px, calc(100vw - 24px)) !important;
+  }
+  .tour-card { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 768px) {
+  .share-bubble { bottom: 104px; }
+}

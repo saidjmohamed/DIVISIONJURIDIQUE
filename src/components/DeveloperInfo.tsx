@@ -31,16 +31,16 @@ export default function DeveloperInfo() {
       {/* Floating Button */}
       <button 
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#1a3a5c] dark:bg-[#f0c040] text-white dark:text-[#1a3a5c] rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform border-4 border-white dark:border-[#0f172a]"
+        className="fab-developer fixed bottom-6 right-6 z-[70] h-14 px-4 bg-[#1a3a5c] dark:bg-[#f0c040] text-white dark:text-[#1a3a5c] rounded-full shadow-2xl flex items-center justify-center gap-2 border-2 border-[#c19a3d]"
         title="حول المطور والتطبيق"
       >
-        👨‍⚖️
+        <span className="text-2xl" aria-hidden="true">👨‍⚖️</span><span className="text-xs font-black whitespace-nowrap">حول المطور</span>
       </button>
 
       {/* Modal Overlay */}
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="bg-white dark:bg-[#1e293b] w-full max-w-md rounded-3xl shadow-2xl overflow-hidden relative animate-in zoom-in-95 duration-300">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60">
+          <div className="bg-white dark:bg-[#1e293b] w-full max-w-md rounded-3xl shadow-2xl overflow-hidden relative">
             <button 
               onClick={() => setIsOpen(false)}
               className="absolute top-4 left-4 w-8 h-8 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors z-10"

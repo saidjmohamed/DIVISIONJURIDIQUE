@@ -12,7 +12,7 @@ import TabContent from '@/components/TabContent';
 import TabDescription from '@/components/TabDescription';
 
 const GlobalLawSearch = dynamic(() => import('@/components/GlobalLawSearch'), { ssr: false });
-const AiAssistant = dynamic(() => import('@/components/AiAssistant'), { ssr: false, loading: () => <div className="fixed bottom-6 left-6 w-14 h-14 bg-gray-200 animate-pulse rounded-full shadow-lg z-50" /> });
+const AiAssistant = dynamic(() => import('@/components/AiAssistant'), { ssr: false, loading: () => <div className="fab-assistant fixed bottom-6 left-6 w-14 h-14 bg-gray-200 animate-pulse rounded-full shadow-lg z-[70]" /> });
 const ElectronicLitigationTab = dynamic(() => import('@/components/ElectronicLitigationTab'), { ssr: false });
 const LawyerToolsTab = dynamic(() => import('@/components/lawyer-tools/LawyerToolsTab'), { ssr: false });
 const JudicialHierarchy = dynamic(() => import('@/components/JudicialHierarchy'), { ssr: false });
@@ -27,6 +27,17 @@ export default function HomePage() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); const hasVisited = sessionStorage.getItem('hasVisited'); if (hasVisited) setShowWelcome(false); }, []);
+  useEffect(() => {
+    const onTourTab = (e: Event) => {
+      const tab = (e as CustomEvent<string>).detail;
+      if (['judicial-info','judicial','search','platform-updates','e-litigation','lawyer-tools'].includes(tab)) {
+        setActiveTab(tab as typeof activeTab);
+        requestAnimationFrame(() => document.getElementById('app-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    };
+    window.addEventListener('shamil-tour-tab', onTourTab);
+    return () => window.removeEventListener('shamil-tour-tab', onTourTab);
+  }, []);
   const handleStart = () => { setShowWelcome(false); sessionStorage.setItem('hasVisited', 'true'); };
 
   const tabs = useMemo(() => [
